@@ -14,8 +14,8 @@ main:
   - title: "Publications"
     url: /publications/
   
-  - title: "Projects"
-    url: /projects/    
+  # - title: "Projects"
+  #   url: /projects/    
 
 
   - title: "Collaborators"
@@ -28,8 +28,8 @@ main:
   #   url: /talks/    
   
 
-  - title: "Blog Posts"
-    url: /posts/
+  - title: "Activities"
+    url: /activities/
 
   # - title: "Updates"
   #   url: /updates/

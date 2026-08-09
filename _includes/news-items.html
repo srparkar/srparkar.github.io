@@ -1,0 +1,26 @@
+{% assign news_variant = include.variant | default: "updates" %}
+{% assign news_items = site.news | sort: 'date' | reverse %}
+{% assign news_date_format = "%B %Y" %}
+{% if news_variant == 'home' %}{% assign news_date_format = "%b %Y" %}{% endif %}
+<ul id="news-list" style="{% if news_variant == 'home' %}max-height: calc(55vh - 3rem); overflow-y: auto; list-style: none; margin: 0; background: #fafafa; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; padding: 0 1rem 1rem; line-height: 1.6;{% else %}max-height: auto; overflow-y: auto; list-style: none; margin: 0; padding: 0 1rem 1rem; line-height: 1.6; font-size: 0.85rem;{% endif %}">
+  {% assign current_year = "" %}
+  {% for item in news_items %}
+  {% assign year = item.date | date: "%Y" %}
+  {% assign stripped = item.content | markdownify | strip_newlines | replace: '<p>', '' | replace: '</p>', '' %}
+  {% if year != current_year %}
+  <li style="text-align: {% if news_variant == 'home' %}center{% else %}left{% endif %}; font-weight: bold; margin: 0.5rem 0; color: #666;">
+    {% if news_variant == 'home' %}{{ year }}{% else %}<h1>{{ year }}</h1>{% endif %}
+  </li>
+  {% assign current_year = year %}
+  {% endif %}
+  <li style="padding: 0.75rem 1rem; margin-bottom: 0.5rem; border: 1px solid #ddd; border-radius: 6px; background: #fff; color: #000;">
+    <div style="margin-bottom: 0.3rem; color: #000;">
+      {% if item.link != "" %}
+      <em style="color: #555;">[{{ item.date | date: news_date_format }}]</em> {{ stripped }} <a href="{{ item.link }}"{% if news_variant != 'home' %} target="_blank"{% endif %} style="font-weight: 500;{% if news_variant == 'home' %} text-decoration:none;{% endif %}"{% if news_variant == 'home' %} onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'"{% endif %}>View...</a>
+      {% else %}
+      <em style="color: #555;">[{{ item.date | date: news_date_format }}]</em> {{ stripped }}
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>

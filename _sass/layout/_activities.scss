@@ -1,0 +1,207 @@
+.activities-section {
+  margin-bottom: 2rem;
+}
+
+.activities-section-title {
+  margin-bottom: 1rem;
+}
+
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.activity-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e7ebee;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.activity-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+}
+
+.activity-image-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #f3f4f6;
+  cursor: zoom-in;
+}
+
+.activity-image-button img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+}
+
+.activity-card-body {
+  padding: 1rem;
+}
+
+.activity-card-body time {
+  color: #2f7f93;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.activity-card-body h3 {
+  margin: .35rem 0 .5rem;
+  font-size: 1.05rem;
+}
+
+.activity-card-body p {
+  margin: .35rem 0 0;
+  color: #59645f;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.activity-modal-open {
+  overflow: hidden;
+}
+
+.activity-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.activity-modal.is-open {
+  display: flex;
+}
+
+.activity-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 12, 16, .78);
+}
+
+.activity-modal-dialog {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  width: min(1120px, 100%);
+  max-height: min(760px, calc(100vh - 4rem));
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .35);
+}
+
+.activity-modal-media {
+  position: relative;
+  display: flex;
+  min-height: 420px;
+  align-items: center;
+  justify-content: center;
+  background: #050709;
+}
+
+.activity-modal-media img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 4rem);
+  object-fit: contain;
+}
+
+.activity-modal-close,
+.activity-modal-nav {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .88);
+  color: #1f2724;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .22);
+}
+
+.activity-modal-close {
+  top: .85rem;
+  right: .85rem;
+  width: 34px;
+  height: 34px;
+}
+
+.activity-modal-nav {
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  transform: translateY(-50%);
+}
+
+.activity-modal-prev { left: .85rem; }
+.activity-modal-next { right: .85rem; }
+.activity-modal-nav:disabled { cursor: default; opacity: .38; }
+
+.activity-modal-info {
+  position: relative;
+  overflow: auto;
+  padding: 3.1rem 1.45rem 1.35rem;
+  background: rgba(255, 255, 255, .97);
+}
+
+.activity-modal-info h3 {
+  margin: .25rem 0 .6rem;
+  color: #26312d;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.activity-modal-info p {
+  margin: .85rem 0 0;
+  color: #4d5854;
+  line-height: 1.58;
+}
+
+.activity-modal-album,
+.activity-modal-count {
+  color: #6f7b96;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.activity-modal-date {
+  color: #2f7f93;
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.activity-modal-count {
+  margin-top: 1rem;
+  letter-spacing: .08em;
+}
+
+@media (max-width: 760px) {
+  .activity-modal { padding: .75rem; }
+  .activity-modal-dialog {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: calc(100vh - 1.5rem);
+    overflow: auto;
+  }
+  .activity-modal-media { min-height: 260px; }
+  .activity-modal-media img { max-height: 58vh; }
+  .activity-modal-info { padding: 1rem; }
+}

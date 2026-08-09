@@ -148,47 +148,7 @@ layout: default
         ">
         📰 Updates
       </div>
-      <ul id="news-list" style="
-      max-height: calc(55vh - 3rem); /* subtract header height */
-      overflow-y: auto;
-      list-style: none;
-      margin: 0;
-      background: #fafafa;
-      box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
-      border-radius: 8px;
-      padding: 0 1rem 1rem;
-      line-height: 1.6;
-      ">
-        {% assign news_items = site.news | sort: 'date' | reverse %}
-        {% assign current_year = "" %}
-        {% assign this_year = 'now' | date: "%Y" %}
-        {% for item in news_items %}
-        {% assign year = item.date | date: "%Y" %}
-        {% assign stripped = item.content | markdownify | strip_newlines | replace: '<p>', '' | replace: '</p>', '' %}
-        {% if year != current_year %}
-        <!-- {% unless year == this_year %}
-        {% endunless %} -->
-        <li style="text-align: center; font-weight: bold; margin: 0.5rem 0; color: #666;">{{ year }}</li>
-        {% assign current_year = year %}
-        {% endif %}
-        <li style="padding: 0.75rem 1rem; 
-          margin-bottom: 0.5rem; 
-          border: 1px solid #ddd; 
-          border-radius: 6px; 
-          background: #fff; 
-          color: #000;">
-          <div style="margin-bottom: 0.3rem; color: #000;">
-            {% if item.link != "" %}
-            <em style="color: #555;">[{{ item.date | date: "%b %Y" }}]</em> {{ stripped }} <a href="{{ item.link }}"
-              style="font-weight: 500; text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Read More...</a>
-            {% else %}
-            <em style="color: #555;">[{{ item.date | date: "%b %Y" }}]</em> {{ stripped }}
-            {% endif %}
-          </div>
-        </li>
-        {% endfor %}
-        <!-- <li><a href="/updates/" style="color: #333333; font-weight: 500; "> Past Updates<sup>↗</sup></a></li> -->
-      </ul>
+      {% include news-items.html variant="home" %}
     </aside>
   </div>
 

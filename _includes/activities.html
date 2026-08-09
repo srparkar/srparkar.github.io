@@ -1,0 +1,128 @@
+{% assign activities = site.data.activities | sort: "start_date" | reverse %}
+{% assign activity_groups = activities | group_by_exp: "activity", "activity.start_date | date: '%B %Y'" %}
+
+<div class="activities-sections">
+  {% for group in activity_groups %}
+  <section id="{{ group.name | slugify }}" class="activities-section">
+    <h2 class="activities-section-title">{{ group.name }}</h2>
+    <div class="activities-grid" data-activity-album="{{ group.name | slugify }}">
+      {% for activity in group.items %}
+      {% assign activity_date = activity.start_date | date: "%B %-d, %Y" %}
+      {% if activity.end_date and activity.end_date != activity.start_date %}
+        {% assign start_month = activity.start_date | date: "%B %Y" %}
+        {% assign end_month = activity.end_date | date: "%B %Y" %}
+        {% if start_month == end_month %}
+          {% assign start_month_day = activity.start_date | date: "%B %-d" %}
+          {% assign end_day = activity.end_date | date: "%-d, %Y" %}
+          {% assign activity_date = start_month_day | append: "-" | append: end_day %}
+        {% else %}
+          {% assign end_display = activity.end_date | date: "%B %-d, %Y" %}
+          {% assign activity_date = activity_date | append: " - " | append: end_display %}
+        {% endif %}
+      {% endif %}
+      <article class="activity-card" data-activity-card
+               data-album="{{ group.name | slugify }}"
+               data-album-title="{{ group.name | escape }}"
+               data-title="{{ activity.title | escape }}"
+               data-date="{{ activity_date | escape }}"
+               data-description="{{ activity.description | escape }}"
+               data-image="{{ activity.image | escape }}">
+        <button class="activity-image-button" type="button" aria-label="Open {{ activity.title | escape }} photo">
+          <img src="{{ activity.image }}" alt="{{ activity.description | escape }}" loading="lazy">
+        </button>
+        <div class="activity-card-body">
+          <time datetime="{{ activity.start_date | date_to_xmlschema }}">{{ activity_date }}</time>
+          <h3>{{ activity.title }}</h3>
+          <p>{{ activity.description }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<div class="activity-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Activity photo viewer">
+  <div class="activity-modal-backdrop" data-activity-modal-close></div>
+  <div class="activity-modal-dialog">
+    <div class="activity-modal-media">
+      <button class="activity-modal-nav activity-modal-prev" type="button" data-activity-modal-prev aria-label="Previous photo"><i class="fa fa-chevron-left"></i></button>
+      <img src="" alt="">
+      <button class="activity-modal-nav activity-modal-next" type="button" data-activity-modal-next aria-label="Next photo"><i class="fa fa-chevron-right"></i></button>
+    </div>
+    <aside class="activity-modal-info">
+      <button class="activity-modal-close" type="button" data-activity-modal-close aria-label="Close photo viewer"><i class="fa fa-times"></i></button>
+      <div class="activity-modal-album"></div>
+      <h3></h3>
+      <div class="activity-modal-date"></div>
+      <p></p>
+      <div class="activity-modal-count"></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  var modal = document.querySelector('.activity-modal');
+  if (!modal) return;
+  var image = modal.querySelector('.activity-modal-media img');
+  var album = modal.querySelector('.activity-modal-album');
+  var title = modal.querySelector('.activity-modal-info h3');
+  var date = modal.querySelector('.activity-modal-date');
+  var description = modal.querySelector('.activity-modal-info p');
+  var count = modal.querySelector('.activity-modal-count');
+  var prevButton = modal.querySelector('[data-activity-modal-prev]');
+  var nextButton = modal.querySelector('[data-activity-modal-next]');
+  var activeItems = [];
+  var activeIndex = 0;
+
+  function itemsForAlbum(albumId) {
+    return Array.prototype.slice.call(document.querySelectorAll('[data-activity-card][data-album="' + albumId + '"]'));
+  }
+  function renderItem() {
+    var item = activeItems[activeIndex];
+    if (!item) return;
+    image.src = item.getAttribute('data-image') || '';
+    image.alt = item.getAttribute('data-title') || '';
+    album.textContent = item.getAttribute('data-album-title') || '';
+    title.textContent = item.getAttribute('data-title') || '';
+    date.textContent = item.getAttribute('data-date') || '';
+    description.textContent = item.getAttribute('data-description') || '';
+    count.textContent = (activeIndex + 1) + ' of ' + activeItems.length;
+    prevButton.disabled = activeItems.length < 2;
+    nextButton.disabled = activeItems.length < 2;
+  }
+  function openModal(item) {
+    activeItems = itemsForAlbum(item.getAttribute('data-album'));
+    activeIndex = Math.max(activeItems.indexOf(item), 0);
+    renderItem();
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('activity-modal-open');
+  }
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('activity-modal-open');
+    image.src = '';
+  }
+  function move(step) {
+    if (activeItems.length < 2) return;
+    activeIndex = (activeIndex + step + activeItems.length) % activeItems.length;
+    renderItem();
+  }
+  document.addEventListener('click', function (event) {
+    var card = event.target.closest('[data-activity-card]');
+    if (card && !event.target.closest('a')) { openModal(card); return; }
+    if (event.target.closest('[data-activity-modal-close]')) closeModal();
+    if (event.target.closest('[data-activity-modal-prev]')) move(-1);
+    if (event.target.closest('[data-activity-modal-next]')) move(1);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (!modal.classList.contains('is-open')) return;
+    if (event.key === 'Escape') closeModal();
+    if (event.key === 'ArrowLeft') move(-1);
+    if (event.key === 'ArrowRight') move(1);
+  });
+})();
+</script>
