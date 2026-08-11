@@ -4,6 +4,6 @@ collection: publications
 category: manuscripts
 date: 2026-02-16
 venue: 'IEEE Internet of Things Journal'
-paperurl: 'https://luna-xue.github.io/assets/files/2026_IOT_J_SPECTRA.pdf'
+paperurl: 
 # citation: 'Your Name, You. (2024). &quot;Paper Title Number 3.&quot; <i>GitHub Journal of Bugs</i>. 1(3).'
 ---

@@ -28,7 +28,8 @@
                data-description="{{ activity.description | escape }}"
                data-image="{{ activity.image | escape }}">
         <button class="activity-image-button" type="button" aria-label="Open {{ activity.title | escape }} photo">
-          <img src="{{ activity.image }}" alt="{{ activity.description | escape }}" loading="lazy">
+          {% assign activity_thumb = activity.image | replace_first: "/images/activities/", "/images/activities/thumbs/" %}
+          <img src="{{ activity_thumb }}" alt="{{ activity.description | escape }}" loading="lazy" decoding="async">
         </button>
         <div class="activity-card-body">
           <time datetime="{{ activity.start_date | date_to_xmlschema }}">{{ activity_date }}</time>
