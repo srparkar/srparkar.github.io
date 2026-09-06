@@ -103,6 +103,7 @@ I completed my graduate studies in <em style="color: #333333; font-weight: 475;"
       <div>
         <ul style="font-weight:700; margin:0; padding-left:1.2rem; list-style-type:none;">
           <li>Technical Program Committee (TPC) - Reviewer: IEEE HealthCom 2026</li>
+          <li> Reviewer: IEEE WCIHS 2026</li>
           <li>Reviewer: UHM GSO Academic Enrichment Awards - Spring 2026</li>
           <li>1<sup>st</sup> iCNS/ECE Symposium on AI Research and Innovations (SIT) - Spring 2025</li>
         </ul>
