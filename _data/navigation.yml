@@ -18,8 +18,8 @@ main:
   #   url: /projects/    
 
 
-  - title: "Collaborators"
-    url: /colabs/
+  # - title: "Collaborators"
+  #   url: /colabs/
     
   # - title: "Teaching"
   #   url: /teaching/  

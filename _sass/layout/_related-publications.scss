@@ -1,0 +1,55 @@
+.related-publications {
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid #d8e7df;
+  border-left: 4px solid $uhm-manoa-green;
+  border-radius: 8px;
+  background: #f7faf8;
+}
+
+.related-publications h2 {
+  margin: 0 0 1rem;
+  color: $uhm-manoa-green;
+  font-size: 1.25rem;
+}
+
+.related-publications-list {
+  display: grid;
+  gap: .85rem;
+}
+
+.related-publication-item {
+  padding-bottom: .85rem;
+  border-bottom: 1px solid #d8e7df;
+}
+
+.related-publication-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.related-publication-title {
+  color: #333;
+  line-height: 1.5;
+}
+
+.related-publication-meta {
+  margin-top: .25rem;
+  color: #64748b;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.related-publication-meta a {
+  color: $uhm-kelly-green;
+  font-weight: 700;
+}
+
+.research-pdf-link {
+  margin-top: 1.5rem;
+}
+
+.research-pdf-link .btn {
+  background-color: #242551 !important;
+}

@@ -1,0 +1,26 @@
+<script>
+  document.querySelectorAll('.publication-cite').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var bibtex = button.dataset.bibtex;
+      var copied = function () {
+        var original = button.innerHTML;
+        button.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        setTimeout(function () { button.innerHTML = original; }, 1800);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(bibtex).then(copied);
+        return;
+      }
+
+      var textarea = document.createElement('textarea');
+      textarea.value = bibtex;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try { if (document.execCommand('copy')) copied(); } finally { document.body.removeChild(textarea); }
+    });
+  });
+</script>

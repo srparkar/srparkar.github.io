@@ -1,0 +1,69 @@
+- title: 'X. Xue, S. Yu, **S. Parkar** and Y. Zheng, *“ROISD: RIS and O-RAN Assisted Intelligent Sensing for UAV Detection”*, **IEEE AIoT 2025** - IEEE Annual Congress of Artificial Intelligence of Things, Osaka, Japan.'
+  category: conferences
+  date: 2025-10-03
+  venue: 'IEEE Annual Congress on Artificial Intelligence of Things 2025 (IEEE AIoT 2025)'
+  paperurl: 'https://ieeexplore.ieee.org/document/11416358'
+  bibtex: |
+    @INPROCEEDINGS{11416358,
+    author={Xue, Xiaochan and Yu, Shucheng and Parkar, Saurabh and Zheng, Yao},
+    booktitle={2025 IEEE Annual Congress on Artificial Intelligence of Things (AIoT)}, 
+    title={ROISD: RIS and O-RAN Assisted Intelligent Sensing for UAV Detection}, 
+    year={2025},
+    volume={},
+    number={},
+    pages={140-147},
+    keywords={Open RAN;Reconfigurable intelligent surfaces;Autonomous aerial vehicles;Integrated sensing and communication;Trajectory;Security;Resource management;Internet of Things;Low latency communication;Vehicle dynamics;UAV detection;Open Radio Access Network (O-RAN);6G;beyond 5G;Reconfigurable Intelligent Surfaces (RISs);multi-beam design;Integrated sensing and communication (ISAC);machine learning;intelligent controller;adaptive coordination;resource management},
+    doi={10.1109/AIoT66900.2025.00031}}
+  tags:
+    - ORAN-RIS
+  featured: false
+
+- title: 'X. Xue, **S. Parkar**, S. Yu and Y. Zheng, *“AI-Assisted Composite ISAC for mmWave Respiration Pattern Recognition”*, **IEEE AIoT 2025** - IEEE Annual Congress of Artificial Intelligence of Things, Osaka, Japan.'
+  category: conferences
+  date: 2025-10-03
+  venue: 'IEEE Annual Congress on Artificial Intelligence of Things 2025 (IEEE AIoT 2025)'
+  paperurl: 'https://ieeexplore.ieee.org/document/11416194'
+  bibtex: |
+    @INPROCEEDINGS{11416194,
+    author={Xue, Xiaochan and Parkar, Saurabh and Yu, Shucheng and Zheng, Yao},
+    booktitle={2025 IEEE Annual Congress on Artificial Intelligence of Things (AIoT)}, 
+    title={AI-Assisted Composite ISAC for mmWave Respiration Pattern Recognition}, 
+    year={2025},
+    volume={},
+    number={},
+    pages={357-364},
+    keywords={Wireless communication;Wireless sensor networks;Accuracy;OFDM;Interference;Integrated sensing and communication;Internet of Things;Millimeter wave communication;Monitoring;Narrowband;Integrated Sensing and Communication (ISAC);mmWave Sensing;Composite OFDM-FMCW Waveform;Channel State Information (CSI);Machine Learning;Respiration Pattern Recognition},
+    doi={10.1109/AIoT66900.2025.00059}}
+  tags:
+    - ISAC
+  featured: true
+
+- title: 'X. Xue, S. Yu, **S. Parkar** and J. Li, *“Waveform Design for ISAC: Trends and Future Directions”*, **IEEE ICNC 2026** - IEEE International Conference on Computing, Networking and Communications, Maui, Hawaii.'
+  category: conferences
+  date: 2026-02-16
+  venue: 'International Conference on Computing, Networking and Communications (ICNC 2026)'
+  paperurl: 'https://ieeexplore.ieee.org/document/11416964'
+  bibtex: |
+    @INPROCEEDINGS{11416964,
+    author={Xue, Xiaochan and Yu, Shucheng and Parkar, Saurabh and Li, Jiarui},
+    booktitle={2026 International Conference on Computing, Networking and Communications (ICNC)}, 
+    title={Waveform Design for ISAC: Trends and Future Directions}, 
+    year={2026},
+    volume={},
+    number={},
+    pages={1-5},
+    keywords={Surveys;6G mobile communication;Privacy;Philosophical considerations;Reviews;Wireless networks;Open RAN;Reconfigurable intelligent surfaces;Integrated sensing and communication;Standards;Integrated Sensing and Communication;ISAC;Waveform Design;OFDM;FMCW;6G Networks},
+    doi={10.1109/ICNC68183.2026.11416964}}
+  tags:
+    - ISAC-Waveforms
+  featured: true
+
+- title: '**S. Parkar**, X. Xue, S. Li, Y. Zheng (2026). SPECTRA: Spectrally Disjoint OFDM–FMCW mmWave ISAC with Utility-Driven Mode Selection. Submitted to **IEEE IOT-J**. Under review.'
+  category: manuscripts
+  date: 2026-02-16
+  venue: 'IEEE Internet of Things Journal'
+  paperurl: ''
+  # bibtex: 
+  tags:
+    - AIOT-Journal
+  featured: true

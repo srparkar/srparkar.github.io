@@ -102,7 +102,7 @@ I completed my graduate studies in <em style="color: #333333; font-weight: 475;"
       <h2>📚 Academic Services</h2>
       <div>
         <ul style="font-weight:700; margin:0; padding-left:1.2rem; list-style-type:none;">
-          <li>Technical Program Committee (TPC) - Reviewer: IEEE HealthCom 2026</li>
+          <li>TPC Reviewer IEEE HealthCom 2026: Papers & Posters</li>
           <li> Reviewer: IEEE WCIHS 2026</li>
           <li>Reviewer: UHM GSO Academic Enrichment Awards - Spring 2026</li>
           <li>1<sup>st</sup> iCNS/ECE Symposium on AI Research and Innovations (SIT) - Spring 2025</li>
@@ -123,7 +123,7 @@ I completed my graduate studies in <em style="color: #333333; font-weight: 475;"
       font-size: 0.85rem;
     ">
     <h2>Recent Publications</h2>
-    {% assign news_items = site.publications | sort: 'date' | reverse | slice: 0,3 %}
+    {% assign news_items = site.data.publications | sort: 'date' | reverse | slice: 0,3 %}
     {% assign current_year = "" %}
     {% assign this_year = 'now' | date: "%Y" %}
     {% for item in news_items %}

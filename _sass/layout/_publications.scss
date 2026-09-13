@@ -1,0 +1,23 @@
+.publication-actions {
+  display: flex;
+  gap: .75rem;
+  margin-top: .4rem;
+  align-items: center;
+}
+
+.publication-action {
+  color: $uhm-manoa-green;
+  font-weight: 500;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.publication-action:hover,
+.publication-action:focus {
+  color: $uhm-kelly-green;
+  text-decoration: underline;
+}

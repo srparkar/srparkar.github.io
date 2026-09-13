@@ -6,7 +6,7 @@ image: "/images/federated-oran.png"
 layout: single
 date: 2024-06-20
 author_profile: false
-link: ""
+pdf_link: "/files/Federated_RF_Fingerprinting_ORAN.pdf"
 tags: AI ML O-RAN Next-G_networks
 ---
 
@@ -96,7 +96,3 @@ This setup closely mirrors real-world O-RAN deployment, ensuring that the federa
   - Training Accuracy:  **99.75%**
 
   - Validation Accuracy: **98.61%**
-
-<a href="/files/Federated_RF_Fingerprinting_ORAN.pdf" target="_blank" style="display: inline-block; padding: 0.5em 1em; color: white; background-color: #0d6efd; border-radius: 5px; text-decoration: none; font-weight: 500;">
-  📄 View Full PDF
-</a>

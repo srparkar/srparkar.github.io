@@ -1,0 +1,48 @@
+{% assign related_count = 0 %}
+{% for publication in site.data.publications %}
+  {% assign publication_matches = false %}
+  {% for research_tag in page.pub_tags %}
+    {% if publication.tags contains research_tag %}
+      {% assign publication_matches = true %}
+    {% endif %}
+  {% endfor %}
+  {% if publication_matches %}
+    {% assign related_count = related_count | plus: 1 %}
+  {% endif %}
+{% endfor %}
+
+{% if related_count > 0 %}
+<section class="related-publications" aria-labelledby="related-publications-title">
+  <h2 id="related-publications-title">Related Publications</h2>
+  <div class="related-publications-list">
+    {% for publication in site.data.publications %}
+      {% assign publication_matches = false %}
+      {% for research_tag in page.pub_tags %}
+        {% if publication.tags contains research_tag %}
+          {% assign publication_matches = true %}
+        {% endif %}
+      {% endfor %}
+      {% if publication_matches %}
+      <article class="related-publication-item">
+        <div class="related-publication-title">{{ publication.title | markdownify | remove: '<p>' | remove: '</p>' }}</div>
+        <div class="related-publication-meta">
+          {{ publication.venue }} · {{ publication.date | date: "%Y" }}
+        </div>
+        {% if publication.paperurl and publication.paperurl != '' or publication.bibtex %}
+        <div class="publication-actions">
+          {% if publication.paperurl and publication.paperurl != '' %}
+          <a href="{{ publication.paperurl }}" target="_blank" rel="noopener" class="publication-action"><i class="fa-solid fa-file-pdf"></i> Paper</a>
+          {% endif %}
+          {% if publication.bibtex %}
+          <button type="button" class="publication-action publication-cite" data-bibtex="{{ publication.bibtex | strip_newlines | escape }}"><i class="fa-solid fa-quote-right"></i> Cite</button>
+          {% endif %}
+        </div>
+        {% endif %}
+      </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% include copy-citation.html %}
