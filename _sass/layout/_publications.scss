@@ -5,6 +5,10 @@
   align-items: center;
 }
 
+#selected-publications-list > li:first-child h2 {
+  margin-top: .25em;
+}
+
 .publication-action {
   color: $uhm-manoa-green;
   font-weight: 500;
