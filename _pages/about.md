@@ -92,6 +92,7 @@ I completed my graduate studies in <em style="color: #333333; font-weight: 475;"
       <h2>🏅 Honors & Awards </h2>
       <div>
         <ul style="font-weight:700; margin:0; padding-left:1.2rem; list-style-type:none;" >
+          <li>UHM - Giving Tree Scholarship</li>
           <li>1<sup>st</sup> Place ECE Research Scholarship - Spring 2024</li>
           <li>Provost's Masters Fellowship - Fall 2023</li>
         </ul>
