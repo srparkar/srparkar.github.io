@@ -34,7 +34,7 @@
           <a href="{{ publication.paperurl }}" target="_blank" rel="noopener" class="publication-action"><i class="fa-solid fa-file-pdf"></i> Paper</a>
           {% endif %}
           {% if publication.bibtex %}
-          <button type="button" class="publication-action publication-cite" data-bibtex="{{ publication.bibtex | strip_newlines | escape }}"><i class="fa-solid fa-quote-right"></i> Cite</button>
+          <button type="button" class="publication-action publication-cite" data-bibtex="{{ publication.bibtex | jsonify | escape }}"><i class="fa-solid fa-quote-right"></i> Cite</button>
           {% endif %}
         </div>
         {% endif %}

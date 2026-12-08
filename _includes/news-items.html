@@ -1,5 +1,5 @@
 {% assign news_variant = include.variant | default: "updates" %}
-{% assign news_items = site.news | sort: 'date' | reverse %}
+{% assign news_items = site.data.news | sort: 'date' | reverse %}
 {% assign news_date_format = "%B %Y" %}
 {% if news_variant == 'home' %}{% assign news_date_format = "%b %Y" %}{% endif %}
 <ul id="news-list" style="{% if news_variant == 'home' %}max-height: calc(55vh - 3rem); overflow-y: auto; list-style: none; margin: 0; background: #fafafa; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; padding: 0 1rem 1rem; line-height: 1.6;{% else %}max-height: auto; overflow-y: auto; list-style: none; margin: 0; padding: 0 1rem 1rem; line-height: 1.6; font-size: 0.85rem;{% endif %}">

@@ -1,7 +1,7 @@
 <script>
   document.querySelectorAll('.publication-cite').forEach(function (button) {
     button.addEventListener('click', function () {
-      var bibtex = button.dataset.bibtex;
+      var bibtex = JSON.parse(button.dataset.bibtex);
       var copied = function () {
         var original = button.innerHTML;
         button.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';

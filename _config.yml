@@ -235,9 +235,6 @@ collections:
   talks:
     output: false
     permalink: /:collection/:path/
-  news:
-    output: true
-    permalink: /:collection/:path/
 
 
 # These settings control how pages and collections are included in the site
@@ -295,17 +292,6 @@ defaults:
       layout: talk
       author_profile: true
       share: false
-  #_news
-  - scope:
-      path: ""
-      type: news
-    values:
-      layout: single
-      author_profile: true
-      share: false
-      comments: false
-
-
 # Sass/SCSS
 sass:
   sass_dir: _sass
