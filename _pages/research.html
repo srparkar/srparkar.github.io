@@ -29,7 +29,7 @@ redirect_from:
      font-size: 0.8rem;
    ">
   <img src="{{ post.image }}" alt="{{ post.title }} image"
-    style="width: 200px; height: 200px; object-fit: cover; border-radius: 8px; margin-right: 1rem;">
+    style="width: 400px; height: 225px; object-fit: cover; border-radius: 8px; margin-right: 1rem;">
   <div style="flex:1">
     <div style="display:flex; justify-content:space-between; align-items:normal;">
       <strong style="font-size: 1.5em;">
@@ -46,16 +46,13 @@ redirect_from:
         {% endif %}
       </strong>
     </div>
-    <p class="archive__item-excerpt" itemprop="description" style="font-size: 1.1em;">
+    <div class="archive__item-excerpt" itemprop="description" style="font-size: 1.1em;">
       <p><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label |
           default: "Published:" }}</strong> <time datetime="{{ post.date | default: " 1900-01-01" | date_to_xmlschema
           }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
-      {% assign excerpt_text = post.excerpt | markdownify | newline_to_br %}
-      {{ excerpt_text | truncate: 500, "" }}
-      <strong><a href="{{ base_path }}{{ post.url }}" rel="permalink"> Read more...</a></strong>
-    </p>
-
-    </p>
+      {% assign excerpt_text = post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 500, "..." %}
+      <p>{{ excerpt_text }} <strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">Read more...</a></strong></p>
+    </div>
   </div>
 </div>
 
